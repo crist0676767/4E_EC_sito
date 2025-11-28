@@ -1,0 +1,117 @@
+<html>
+
+<head>
+    <title>titolo</title>
+    <link href="style.css" />
+    <style>
+        #bottone {
+            transition: .2s;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+        }
+
+        #bottone:hover {
+            scale: 1.1;
+        }
+
+        #upgrade {
+            transition: .2s;
+            border: 2px solid blue;
+            cursor: pointer;
+            padding: 8px 16px;
+            text-align: center;
+            border-radius: 16px;
+            margin-top: 16px;
+            width: fit-content;
+
+            /*
+            justify-content: center; asse orizzontale
+            align-items: center; asse verticale
+            */
+        }
+
+        #upgrade:hover {
+            scale: 1.1;
+        }
+
+        img {
+            max-width: 100%;
+
+            width: 64px;
+        }
+
+        .punteggioContainer {
+            display: flex;
+        }
+
+        body {
+            display: grid;
+            place-items: center;
+			background:yellow;
+        }
+        #punteggio {
+            margin-left: 8px;
+        }
+    </style>
+</head>
+
+<body>
+<a 
+href="https://nonciclopedia.org/wiki/Trento"; 
+target="_blank";
+color:red;
+
+>
+
+secretbutton
+</a>
+<div id="pretzelspawner"> <img src="bretzel.png"></div>
+    <div id="bottone">
+        <img src="trento.png" />
+    </div>
+    <div id="upgrade">
+        Upgrade <div id="upgradeCost">10</div>
+    </div>
+    <div class="punteggioContainer">
+        pretzel: <div id="pretzel">0</div>
+    </div>
+	<a href="https://www.anacassanodadda.it/"; target="_blank"; color:yellow;>alpini</div>
+    <script>
+	
+        const bottone = document.querySelector("#bottone")
+        const pretzel = document.querySelector("#pretzel")
+        const upgrade = document.querySelector("#upgrade")
+        const upgradeCostEl = document.querySelector("#upgradeCost")
+        let score = 0;
+        let scorePerClick = 1;
+        let upgradeCost = 10;
+        
+        
+        bottone.addEventListener("click", () => {
+            score = score + scorePerClick;
+            pretzel.innerHTML = score;
+        })
+        
+        upgrade.addEventListener("click", () => {
+            if(score >= upgradeCost) {
+                score = score - upgradeCost;
+                scorePerClick = scorePerClick + 33;
+                pretzel.innerHTML = score;
+                console.log(scorePerClick)
+                upgradeCost *= 2;
+                upgradeCostEl.innerHTML = upgradeCost;
+            }
+
+        })
+
+        
+    </script>
+	<audio controls loop>
+  <source src="tirolese.ogg" type="audio/ogg">
+  <source src="C:\Users\2022_EC\Downloads\tirolese.mp3" type="audio/mpeg">
+Your browser does not support the audio element.
+</audio>
+</body>
+
+</html>
